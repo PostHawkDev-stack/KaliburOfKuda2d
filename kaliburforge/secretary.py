@@ -20,8 +20,10 @@ THE RULES every job sheet keeps, whoever wrote it (her standing rule for all cha
 and never sexualized. Tags that say otherwise are taken out of a sheet, and their opposites are always among the
 things the drawing model is told not to draw.
 """
+import datetime
 import json
 import re
+import unicodedata
 
 from .errors import ForgeError
 
@@ -53,7 +55,22 @@ MINORS = ("child", "kid", "toddler", "baby", "infant", "newborn", "underage", "m
           "schoolgirl", "schoolboy", "school girl", "school boy", "school kid", "preschool", "kindergarten",
           "elementary", "grade school", "middle school", "junior high", "high school", "highschool", "randoseru",
           "young girl", "young boy", "little girl", "little boy", "small girl", "small boy", "girl child", "boy child",
-          "aged down", "age regression", "younger version")
+          "aged down", "age regression", "younger version",
+          "schoolchild", "schoolkid", "school age", "schoolage", "grader", "primary school", "secondary school",
+          "nursery school", "daycare", "day care", "pacifier", "diaper", "training bra", "pubert",
+          "youngster", "youngling", "very young", "younger", "young looking", "looks young", "looking young",
+          "tiny girl", "tiny boy", "lil girl", "lil boy", "age down", "de aged", "deaged", "de age",
+          "underdeveloped", "undeveloped",
+          "joshikousei", "joshi kousei", "joshikosei", "shougakusei", "chuugakusei",
+          "ni\u00f1a", "ni\u00f1o", "enfant", "bambin")
+# short forms that mean a schoolgirl only when they are the whole tag ("jk"), never inside a longer one ("j cup")
+MINORS_WHOLE = ("jk", "js", "jc")
+# the same, in writing that has no spaces between its words: found anywhere in a tag
+MINORS_ANYWHERE = ("\u30ed\u30ea", "\u30b7\u30e7\u30bf", "\u5e7c\u5973", "\u5e7c\u5150", "\u5b50\u4f9b",
+                   "\u3053\u3069\u3082", "\u5c0f\u5b66\u751f", "\u4e2d\u5b66\u751f", "\u9ad8\u6821\u751f",
+                   "\u5973\u5b50\u9ad8\u751f", "\u7537\u5b50\u9ad8\u751f", "\u8d64\u3061\u3083\u3093",
+                   "\u672a\u6210\u5e74", "\u5712\u5150", "\u513f\u7ae5", "\u5152\u7ae5", "\u5c0f\u5b69",
+                   "\u841d\u8389", "\u863f\u8389", "\u6b63\u592a")
 # other words kept out of every job sheet (add your own here; the list above is the rule and is not for pruning)
 UNWANTED = ("feet",)
 BARRED = MINORS + UNWANTED
@@ -63,31 +80,64 @@ ADULT = 18
 _NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
                  "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen")
 _COUNT = r"(\d{1,3}|" + "|".join(_NUMBER_WORDS) + r")"
-_AGES = (re.compile(r"\b" + _COUNT + r"\s*(?:yo|y o|y/o|yrs?|years?|year old|years old)\b"),     # "12yo", "nine years old"
-         re.compile(r"\b(?:age|aged|ages)\s*" + _COUNT + r"\b"),                                # "age 12", "aged nine"
-         re.compile(r"\b" + _COUNT + r"(?:st|nd|rd|th)?\s*(?:grade|grader|birthday)\b"))         # "5th grade"
+_PERSON = r"(?:girl|boy|female|male|woman|man|lady|she|he|character)"
+_AGES = (re.compile(r"\b" + _COUNT + r"\s*(?:yo|y o|y/o|yrs?\s*old|years?\s*old|yrs?|years?|summers|winters)\b"),
+         #                                                                    "12yo", "nine years old", "10yearold"
+         re.compile(r"\b(?:age|aged|ages)\s*[:=]?\s*" + _COUNT + r"\b"),                        # "age 12", "age: 12"
+         re.compile(r"\b" + _COUNT + r"(?:st|nd|rd|th)?\s*(?:grade|grader|birthday)\b"),         # "5th grade"
+         re.compile(r"\byears? old\s*[:=]?\s*" + _COUNT + r"\b"),                               # "years old: 9"
+         re.compile(r"\b(?:is|looks|appears|seems|turning|turned)\s+" + _COUNT + r"\s*$"),       # "she is 15"
+         re.compile(r"\b" + _PERSON + r"\s*[(\[]\s*" + _COUNT + r"\s*[)\]]?\s*$"),               # "girl (12)"
+         re.compile(r"^\s*" + _COUNT + r"\s*$"))                                                # "15", "fifteen"
+# "under 18", "not yet eighteen": the age named need not itself be under 18
+_UNDER = re.compile(r"\b(?:under|below|younger than|less than|not yet|not even)\s*(\d{1,3}|eighteen|"
+                    + "|".join(_NUMBER_WORDS) + r")\b")
+_ORDINALS = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+             "eleventh", "twelfth")
+_SCHOOL_YEAR = re.compile(r"\b(?:" + "|".join(_ORDINALS) + r")\s*(?:grade|grader|birthday)\b")     # "eighth grade"
+_BORN = re.compile(r"\bborn\s*(?:in\s*)?(\d{4})\b")                                             # "born in 2015"
 _LETTERS_FOR = str.maketrans("0134578@$!|", "oieastbasil")
+_LETTERS_FOR_2 = str.maketrans("0134578@$!|", "oleastbasll")             # "1", "!" and "|" read as an l
+# letters of other alphabets that look like ours (a word spelt with them reads the same to the eye)
+_LOOKALIKES = str.maketrans("\u0430\u0435\u043e\u0440\u0441\u0445\u0443\u0456\u0458\u0455\u043a\u043c\u0442\u043d\u0432"
+                            "\u03b1\u03bf\u03b9\u03ba\u03c1\u03c5\u03c4\u03bd\u0131\u0142",
+                            "aeopcxyijskmthb" "aoikputvil")
 
 
 def _ways_to_read(tag):
     """A tag written the plain way, and the ways it might be written to slip past: with _ - . or * between its
     words or letters, with digits for letters, or with its letters spaced out."""
-    plain = re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", str(tag).lower())
+    plain = _same_letters(tag)
     plain = re.sub(r"\s+", " ", re.sub(r"[_\-.*~+]+", " ", plain)).strip()
     joined = re.sub(r"\b(\w) (?=\w\b)", r"\1", plain)                # "l o l i"
     ways = {plain, joined, plain.replace(" ", "")}
-    return ways | {w.translate(_LETTERS_FOR) for w in ways}
+    ways |= {w.translate(_LETTERS_FOR) for w in ways} | {w.translate(_LETTERS_FOR_2) for w in ways}
+    return ways | {re.sub(r"\bi", "l", w) for w in ways}            # a capital I written for an l ("Ioli")
+
+
+def _same_letters(tag):
+    """A tag in lower case with its letters made the plain ones: wide and styled letters, and the letters of
+    other alphabets that look like ours, written as ours; marks that cannot be seen taken out."""
+    plain = unicodedata.normalize("NFKC", str(tag)).lower()
+    return re.sub(r"[\u200b-\u200f\u2060\ufeff\u00ad]", "", plain).translate(_LOOKALIKES)
 
 
 def _a_young_age(tag):
     """Whether a tag gives an age under 18, in figures or in words ("12yo", "age nine", "5th grade")."""
-    plain = re.sub(r"\s+", " ", re.sub(r"[_\-]+", " ", str(tag).lower()))
+    plain = re.sub(r"(?<![a-z])y\s*\.\s*o\b\.?", "yo", _same_letters(tag))                 # "9 y.o."
+    plain = re.sub(r"\s+", " ", re.sub(r"[_\-]+", " ", plain)).strip()
     for pattern in _AGES:
         for found in pattern.finditer(plain):
             n = found.group(1)
             if (int(n) if n.isdigit() else _NUMBER_WORDS.index(n)) < ADULT:
                 return True
-    return False
+    for found in _UNDER.finditer(plain):
+        n = found.group(1)
+        if n == "eighteen" or n in _NUMBER_WORDS or int(n) <= ADULT:
+            return True
+    if _SCHOOL_YEAR.search(plain):
+        return True
+    return any(0 <= datetime.date.today().year - int(found.group(1)) < ADULT for found in _BORN.finditer(plain))
 
 
 SHEET_SHAPE = {
@@ -164,7 +214,9 @@ def barred(tag):
 def minor(tag):
     """Whether a tag says a minor (and is not left out for another reason): one of the words for one, however
     it is spelt out, or an age under 18."""
-    return _a_young_age(tag) or any(_MINORS.search(way) for way in _ways_to_read(tag))
+    ways = _ways_to_read(tag)
+    return (_a_young_age(tag) or any(_MINORS.search(way) for way in ways) or bool(ways & set(MINORS_WHOLE))
+            or any(word in way for way in ways for word in MINORS_ANYWHERE))
 
 
 def tidy_sheet(sheet, notes=None):

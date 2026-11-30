@@ -2,8 +2,8 @@
 
 KaliburOfKuda 2D's own files are all our own work under the MIT licence (`PROVENANCE.md`). Nothing of anyone
 else's is inside this folder. To run, it uses the things below, which you install or download yourself; each
-stays under its own licence. Licences are given as their projects state them (checked 2026-11); read each
-project's own page before you rely on one.
+stays under its own licence. Licences are given as their projects state them (looked up while it was built, and each one below again on
+2026-11-30 unless its line says otherwise); read each project's own page before you rely on one.
 
 ## To run the programs
 
@@ -12,11 +12,11 @@ project's own page before you rely on one.
 | Python 3.11 or newer | everything | PSF licence |
 | tkinter (Tcl/Tk, comes with Python) | the windows | BSD-style (Tcl/Tk licence) |
 | numpy | the sums | BSD 3-clause |
-| OpenCV (`opencv-python-headless`) | reading and writing pictures; the maker's own ways | Apache 2.0 |
+| OpenCV (`opencv-python-headless`) | reading and writing pictures; the maker's own ways | Apache 2.0 (OpenCV itself; the package's own build scripts are MIT, and its page says the ready-built files carry FFmpeg under the LGPL) |
 | soundcard (optional) | the microphone | BSD 3-clause |
-| SpoutGL (optional) | sending pictures over Spout2 (it wraps the Spout SDK, BSD) | BSD |
-| OpenGL (comes with the graphics driver) | drawing on the graphics card | the driver's own terms |
-| OBS Studio, and the Spout2 plugin for OBS by Off World Live (both optional) | showing her in a stream; they are programs of their own that you install, and no part of either is here | GPL, each its own |
+| SpoutGL (optional) | sending pictures over Spout2 (it wraps the Spout SDK, BSD) | BSD (3-clause) |
+| OpenGL (comes with the graphics driver) | drawing on the graphics card | the driver's own terms (not looked up) |
+| OBS Studio, and the Spout2 plugin for OBS by Off World Live (both optional) | showing her in a stream; they are programs of their own that you install, and no part of either is here | GPL, each its own (OBS: version 2 or later) |
 
 ## To use KaliburForge's models (all optional)
 
@@ -25,8 +25,8 @@ project's own page before you rely on one.
 | llama.cpp (`llama-server`) | runs the secretary | MIT |
 | PyTorch, torchvision | run the drawing and cut-out models | BSD 3-clause |
 | diffusers, transformers, accelerate, safetensors, huggingface_hub | load and run those models; fetch their small settings files | Apache 2.0 |
-| Pillow | pictures inside the painting helper | MIT-CMU (HPND) |
-| NVIDIA's driver and `nvidia-smi` | the graphics cards | NVIDIA's own terms |
+| Pillow | pictures inside the painting helper | MIT-CMU (called HPND before its version 11) |
+| NVIDIA's driver and `nvidia-smi` | the graphics cards | NVIDIA's own terms (not looked up) |
 
 ## The models KaliburForge was built with (none is shipped)
 

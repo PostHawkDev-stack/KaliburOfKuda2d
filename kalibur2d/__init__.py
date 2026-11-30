@@ -30,7 +30,7 @@ What is where:
     imaging.py     reading and writing pictures
     errors.py      RigError: a rig that cannot be used, in plain words
 """
-__version__ = "0.1.0a23"
+__version__ = "0.1.0a24"
 NAME = "KaliburOfKuda 2D"
 STAGE = ("the first build of the 2D engine: Rig2D rigs made by KaliburForge from one drawing, a head that turns up "
          "to 10 degrees, eyes that look and blink, a mouth that talks, hair and ears that sway")

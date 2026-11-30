@@ -2,6 +2,46 @@
 
 Each version: what was built, what was proven, and what was not. Newest first.
 
+## 0.1.0a24 (2026-11-30): the last look before publishing
+
+- **Asked for by the owner:** the four things still open on her list before publishing: the licences looked
+  up again, the credits read once more, the no-minors rule tried, and this README's claims checked.
+- **Licences looked up again** (2026-11-30), each against its maker's own page or its page on pypi.org or
+  huggingface.co: numpy, OpenCV, soundcard, SpoutGL, OBS Studio and its Spout2 plugin, llama.cpp, PyTorch and
+  torchvision, diffusers and its companions, Pillow, and the four models. All are as `THIRD_PARTY.md` had
+  them. Made more exact there: OpenCV's package (its build scripts are MIT, and its ready-built files carry
+  FFmpeg under the LGPL), SpoutGL (3-clause), Pillow (the name of its licence changed with its version 11),
+  OBS (version 2 or later). **Not looked up:** the terms of the graphics driver and of NVIDIA's tools, and the
+  PSF and Tcl/Tk licences, which are given as known.
+- **The no-minors rule was tried** with about two hundred spellings. What got through, and is now caught
+  (`kaliburforge/secretary.py`): a `1` written for an l ("chi1d", "1oli") and a capital I for an l; wide
+  letters and look-alike letters from other alphabets; an age said without "years old" (a bare "15" or
+  "fifteen", "she is 15", "girl (12)", "under 18", "age: 12", "9 y.o.", "10yearold", "eighth grade", "born
+  in" a year less than 18 years back); and words that were not on the list (among them "schoolchild",
+  "primary school", "daycare", "puberty", "youngster", "very young", "de-aged", and a few in Japanese,
+  Chinese, Spanish, French and Italian). Words were only added: none was taken off.
+- **Left as they were, on purpose:** words an adult character can carry, which the checks already said must
+  pass ("school uniform", "serafuku", "petite", "chibi", "youthful", "student", "young woman"). Whether any
+  of them should be barred is the owner's to say.
+- **What the rule cannot do is now written down** (`docs/ART_RULES.md`, and a line in README): it reads words,
+  not pictures. A character described only by how she looks is not caught by it.
+- **Known and kept:** the list errs toward leaving out, so "lolita fashion", "baby blue dress" and "kidney"
+  are left out too (they start with a barred word). This was so before.
+- **README's claims, checked against the code:** the 10-degree turn (`kalibur2d/moves.py`), the vowel mouths
+  and the 202 checks (run), working without any model, and the rig set aside (`kaliburforge/forge.py`) hold.
+  Three said more than is so and were made exact: her picture goes to programs that read Spout2 or capture a
+  window, not to "any other program"; the checks fail if a private folder is missing from `.gitignore`, not
+  "if anything of theirs is about to be shared"; and the programs delete nothing, but settings, job records
+  and logs are written anew in place, so "never written over" was too much. The smallest drawing taken (400
+  pixels) is now said beside the best (1000).
+- **Credits read:** the default character's `CREDITS.txt` says her art is AI-generated, names the tool her
+  concept art was made with and every model KaliburForge used on her. One thing for the owner: it writes the
+  tool's maker as "xAi"; the company writes "xAI". Her file was not changed.
+
+**Proven** (build workspace): all 202 checks pass with the stand-ins on Python 3.13; the checks of the rule
+(`tests/test_models.py`) also pass on 3.11, 3.12 and 3.14, which have no numpy here for the rest.
+**Not proven**: not run on the owner's computer; the rule was tried on words, never on a drawing model.
+
 ## 0.1.0a23 (2026-11-30): the research notes
 
 - **Asked for by the owner:** the research notes, "going from what we built in HanaFolder which was the first

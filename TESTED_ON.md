@@ -4,7 +4,7 @@ KaliburOfKuda 2D ships no AI model. This page says which models and which hardwa
 can tell what to expect from your own. Other models of the same kinds should work in the same folders
 (`docs/FORGE.md`); these are simply the ones that were on hand.
 
-Last brought up to date: 2026-11-30, version 0.1.0a23.
+Last brought up to date: 2026-11-30, version 0.1.0a24.
 
 ## The computer
 

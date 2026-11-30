@@ -3,7 +3,7 @@
 A free 2D avatar engine for streamers, with its own maker.
 
 - **KaliburOfKuda 2D** is the engine and its program: it opens a character (a "rig"), moves her, and hands her
-  picture to OBS or any other program. She looks where the mouse goes, blinks, breathes, talks with your
+  picture to OBS, or to any other program that reads Spout2 or captures a window. She looks where the mouse goes, blinks, breathes, talks with your
   microphone (her mouth takes the shape of the vowels it hears), turns her head up to 10 degrees, and her hair
   and ears sway.
 - **KaliburForge** is the maker: it takes **one drawing** of a character, facing front, and makes the rig. It
@@ -14,7 +14,7 @@ A free 2D avatar engine for streamers, with its own maker.
 Everything here is our own code under the MIT licence (see `LICENSE` and `PROVENANCE.md`): a free alternative
 to commercial avatar programs such as Live2D, made from nothing of theirs.
 
-This is version **0.1.0a23**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
+This is version **0.1.0a24**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
 
 ## What comes with it, and what does not
 
@@ -73,7 +73,7 @@ nothing of PostHawk's and runs without it.
 
 ## What a drawing needs
 
-KaliburForge reads one picture, 1000 pixels or more on its shorter side:
+KaliburForge reads one picture, best at 1000 pixels or more on its shorter side (under 400 it is turned down):
 
 - one character, **facing you**, head upright or nearly, from the head down to at least the chest;
 - on **one plain colour** (white is best), with nothing else in the picture;
@@ -86,7 +86,8 @@ Heavier line art and flat, bright colours (the look of manga and of games drawn 
 
 These are built into KaliburForge and hold for anything made or shared with it (`docs/ART_RULES.md`):
 
-- **No minors.** Tags for characters who are, or read as, minors are taken out of every job sheet. Beyond that,
+- **No minors.** Tags for characters who are, or read as, minors are taken out of every job sheet. (It reads
+  words, not pictures: `docs/ART_RULES.md` says what that can and cannot catch.) Beyond that,
   what you make is yours to decide. (The default character is an adult and is not sexualized.)
 - **The rest is yours to answer for:** the right to every picture you bring in, real people's likenesses,
   other people's characters, and what a finished drawing shows. `docs/ART_RULES.md` says where the programs'
@@ -98,9 +99,9 @@ These are built into KaliburForge and hold for anything made or shared with it (
 ## What is yours and is never shared
 
 `rigs\`, `jobs\`, `models\`, `BaseArt\`, `data\`, `logs\` and `python\` hold your characters, your art, your
-models, your settings and your logs. They are listed in `.gitignore`, and the checks fail if anything of theirs
-is about to be shared. Nothing the programs make is ever deleted or written over: a rig made again sets the
-one before it aside under a name that says when.
+models, your settings and your logs. They are listed in `.gitignore`, and the checks fail if one of them
+is missing from that list. The programs delete none of it: a rig made again sets the one before it aside under
+a name that says when. (Settings, job records and logs are kept up to date in place.)
 
 ## Reading on
 

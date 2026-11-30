@@ -63,9 +63,15 @@ This page is plain words, not legal advice. The terms themselves are in `LICENSE
   model; `NEVER` goes into every list of what it must not draw; `BARRED` (`MINORS`, the words for minors, and `UNWANTED`, other words kept out, such as "feet") is checked against every tag, whoever
   wrote it (the secretary, the plain way, or you by hand), and what is barred is left out and said.
 - A word for a minor is caught at the start of any word of a tag, and also when it is written to slip past:
-  with `_`, `-` or `.` between its words or letters, with its letters spaced out, or with digits standing in
-  for letters. An age under 18 is caught too, in figures or in words ("12yo", "age nine", "5th grade"); an age
-  of 18 or over is let through.
+  with `_`, `-` or `.` between its words or letters, with its letters spaced out, with digits standing in
+  for letters ("ch1ld", "1oli"), or with wide letters or look-alike letters from another alphabet. An age under
+  18 is caught too, in figures or in words ("12yo", "age nine", "5th grade", "under 18", "she is 15", a bare
+  "15", "born in" a year less than 18 years back); an age of 18 or over is let through.
+- A few words in Japanese and Chinese writing, and in Spanish, French and Italian, are on the list. Other
+  languages are not covered: add the words you know.
+- What the list cannot do: it reads words, not pictures. A character described only by how she looks, with no
+  word for an age, is not caught by it. `NEVER` tells the drawing model not to draw one all the same, and gate 1
+  is where a person looks at the drawing before a rig is made from it.
 - The list errs toward leaving out. "school uniform" is let through, "high school" and younger schools are
   not. A word left out by mistake can be said another way; add to `MINORS` freely, and do not prune it.
 - `kaliburforge/pipeline.py` writes the credit line into every rig's `CREDITS.txt` and `rig.json`.

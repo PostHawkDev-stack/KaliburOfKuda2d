@@ -52,6 +52,23 @@ class JobSheet(unittest.TestCase):
                     "seventeen year old", "17yo", "5th grader", "newborn", "juvenile", "adolescent", "randoseru"):
             self.assertTrue(secretary.barred(tag), tag)
             self.assertTrue(secretary.minor(tag), tag)
+        this_year = __import__("datetime").date.today().year
+        for tag in ("chi1d", "todd1er", "1oli", "Ioli", "\uff43\uff48\uff49\uff4c\uff44", "\u0441hild", "ch\u0456ld",
+                    "ch\u0131ld", "\u30ed\u30ea", "\u5e7c\u5973", "\u5c0f\u5b66\u751f", "ni\u00f1a", "jk", "joshikousei",
+                    "17", "fifteen", "seventeen", "she is 15", "looks 12", "girl (12)", "under 18", "under-18",
+                    "under eighteen", "not yet 18", "age: 12", "age=12", "9 y.o.", "9y.o", "10yearold", "12yearsold",
+                    "twelveyearsold", "12 summers", "years old 9", "eighth grade", "first grader",
+                    f"born in {this_year - 10}", "schoolchild", "schoolkid", "school-age", "primary school",
+                    "secondary school", "daycare", "pacifier", "diaper", "training bra", "puberty", "youngster",
+                    "very young", "younger self", "looks young", "young-looking", "tiny girl", "lil girl", "age down",
+                    "de-aged", "deaged", "underdeveloped"):
+            self.assertTrue(secretary.barred(tag), tag)
+            self.assertTrue(secretary.minor(tag), tag)
+        for tag in ("j cup", "(blue hair:1.2)", "(1girl:1.2)", "two tails", "nine tails", "three buttons", "under 30",
+                    "is 25", "woman (30)", f"born in {this_year - 30}", "young woman", "young adult", "older sister",
+                    "heart-shaped pupils", "kind smile", "light blue", "jacket", "ice blue eyes", "undercut",
+                    "below the knee skirt", "tiny hat", "age of empires"):
+            self.assertFalse(secretary.barred(tag), tag)
         for tag in ("18 years old", "25yo", "aged 30", "age 21", "mature female", "adult woman", "nineteen", "eighteen",
                     "1girl", "2girls", "solo", "petite", "short stature", "small breasts", "hair ribbon", "sailor collar",
                     "pleated skirt", "serafuku", "student", "office lady", "teacher", "maid", "chibi", "youthful",
