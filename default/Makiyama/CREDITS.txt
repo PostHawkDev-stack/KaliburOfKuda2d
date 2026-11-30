@@ -1,0 +1,9 @@
+Makiyama: a character for KaliburOfKuda 2D, made with KaliburForge.
+
+AI-generated character art.
+Concept art made with Grok xAi.
+Brought to KaliburForge by Sandekka.
+Made into a character by KaliburForge 0.1.0a9, using the secretary Qwen3VL-8B-Instruct-Q4_K_M; the drawing model animagine-xl-4.0-opt; the cut-out model in models/cutout; repainting by animagine-xl-4.0-opt.
+The models named above are not part of KaliburOfKuda and do not come with it: THIRD_PARTY.md names each one and its licence.
+
+Keep this file with the character wherever she is shown or shared.

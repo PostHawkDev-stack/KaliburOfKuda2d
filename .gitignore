@@ -1,0 +1,11 @@
+# What is the person's own and is never shared (tests/test_clean_room.py checks this list).
+data/
+logs/
+rigs/
+jobs/
+models/
+python/
+BaseArt/
+__pycache__/
+*.pyc
+*.part

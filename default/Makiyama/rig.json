@@ -1,0 +1,541 @@
+{
+ "format": "Rig2D",
+ "version": 1,
+ "name": "Makiyama",
+ "canvas": [
+  948,
+  1277
+ ],
+ "sheet": "sheet.png",
+ "head": {
+  "pivot": [
+   472.25,
+   533
+  ],
+  "width": 226,
+  "centre": [
+   472.25,
+   400
+  ],
+  "size": [
+   120.5,
+   160
+  ]
+ },
+ "body": {
+  "collar": [
+   473,
+   608
+  ],
+  "base": [
+   473,
+   1277
+  ]
+ },
+ "parts": [
+  {
+   "name": "body",
+   "order": 10,
+   "from": [
+    16,
+    913,
+    764,
+    838
+   ],
+   "at": [
+    94,
+    439
+   ],
+   "carry": "neck",
+   "cell": 30,
+   "role": "body"
+  },
+  {
+   "name": "ear_l",
+   "order": 14,
+   "from": [
+    1231,
+    913,
+    128,
+    196
+   ],
+   "at": [
+    252,
+    67
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 18.75,
+   "sway": "ear_l",
+   "ride": [
+    295.657,
+    226
+   ],
+   "role": "ear_l"
+  },
+  {
+   "name": "ear_r",
+   "order": 15,
+   "from": [
+    1085,
+    913,
+    130,
+    198
+   ],
+   "at": [
+    560,
+    68
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 18.75,
+   "sway": "ear_r",
+   "ride": [
+    652.5,
+    229
+   ],
+   "role": "ear_r"
+  },
+  {
+   "name": "white_l",
+   "order": 20,
+   "from": [
+    145,
+    1767,
+    81,
+    49
+   ],
+   "at": [
+    357,
+    363
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "white_l"
+  },
+  {
+   "name": "white_r",
+   "order": 21,
+   "from": [
+    242,
+    1767,
+    85,
+    49
+   ],
+   "at": [
+    504,
+    362
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "white_r"
+  },
+  {
+   "name": "iris_l",
+   "order": 22,
+   "from": [
+    343,
+    1767,
+    48,
+    46
+   ],
+   "at": [
+    386,
+    358
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "iris_l"
+  },
+  {
+   "name": "iris_r",
+   "order": 23,
+   "from": [
+    407,
+    1767,
+    50,
+    46
+   ],
+   "at": [
+    509,
+    357
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "iris_r"
+  },
+  {
+   "name": "face",
+   "order": 30,
+   "from": [
+    796,
+    913,
+    273,
+    224
+   ],
+   "at": [
+    337,
+    334
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 16.667,
+   "role": "face"
+  },
+  {
+   "name": "lid_l",
+   "order": 32,
+   "from": [
+    473,
+    1767,
+    77,
+    45
+   ],
+   "at": [
+    359,
+    365
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "lid_l"
+  },
+  {
+   "name": "lid_r",
+   "order": 33,
+   "from": [
+    566,
+    1767,
+    81,
+    45
+   ],
+   "at": [
+    506,
+    364
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "lid_r"
+  },
+  {
+   "name": "lash_l",
+   "order": 34,
+   "from": [
+    973,
+    1767,
+    81,
+    27
+   ],
+   "at": [
+    357,
+    360
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "lash_l"
+  },
+  {
+   "name": "lash_r",
+   "order": 35,
+   "from": [
+    742,
+    1767,
+    81,
+    35
+   ],
+   "at": [
+    505,
+    354
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 5,
+   "role": "lash_r"
+  },
+  {
+   "name": "mouth",
+   "order": 40,
+   "from": [
+    1070,
+    1767,
+    66,
+    18
+   ],
+   "at": [
+    440,
+    479
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 6.25,
+   "role": "mouth"
+  },
+  {
+   "name": "mouth_a",
+   "order": 41,
+   "from": [
+    16,
+    1767,
+    55,
+    54
+   ],
+   "at": [
+    446,
+    477
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 6.25,
+   "role": "mouth_a"
+  },
+  {
+   "name": "mouth_i",
+   "order": 42,
+   "from": [
+    889,
+    1767,
+    68,
+    28
+   ],
+   "at": [
+    440,
+    479
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 6.25,
+   "role": "mouth_i"
+  },
+  {
+   "name": "mouth_u",
+   "order": 43,
+   "from": [
+    839,
+    1767,
+    34,
+    34
+   ],
+   "at": [
+    456,
+    479
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 6.25,
+   "role": "mouth_u"
+  },
+  {
+   "name": "mouth_e",
+   "order": 44,
+   "from": [
+    663,
+    1767,
+    63,
+    39
+   ],
+   "at": [
+    442,
+    478
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 6.25,
+   "role": "mouth_e"
+  },
+  {
+   "name": "mouth_o",
+   "order": 45,
+   "from": [
+    87,
+    1767,
+    42,
+    50
+   ],
+   "at": [
+    452,
+    477
+   ],
+   "carry": "head",
+   "shell": 1,
+   "cell": 6.25,
+   "role": "mouth_o"
+  },
+  {
+   "name": "hair",
+   "order": 50,
+   "from": [
+    16,
+    16,
+    746,
+    881
+   ],
+   "at": [
+    102,
+    62
+   ],
+   "carry": "hang",
+   "shell": 1.04,
+   "cell": 21.429,
+   "sway": "hair",
+   "role": "hair"
+  }
+ ],
+ "eyes": [
+  {
+   "side": "l",
+   "white": "white_l",
+   "iris": "iris_l",
+   "lid": "lid_l",
+   "lash": "lash_l",
+   "span": [
+    365,
+    430
+   ],
+   "top": [
+    384.67,
+    381.265,
+    378.395,
+    376.032,
+    374.165,
+    372.77,
+    371.812,
+    371.272,
+    371.113,
+    371.326,
+    371.877,
+    372.735,
+    373.892,
+    375.308,
+    376.961,
+    378.83
+   ],
+   "close": [
+    385.813,
+    387.561,
+    389.642,
+    391.904,
+    394.205,
+    396.395,
+    398.331,
+    399.874,
+    400.864,
+    401.159,
+    400.617,
+    399.096,
+    396.433,
+    392.497,
+    387.138,
+    380.216
+   ],
+   "reach": [
+    9.45,
+    3.326
+   ]
+  },
+  {
+   "side": "r",
+   "white": "white_r",
+   "iris": "iris_r",
+   "lid": "lid_r",
+   "lash": "lash_r",
+   "span": [
+    512,
+    581
+   ],
+   "top": [
+    382.05,
+    378.411,
+    375.524,
+    373.348,
+    371.805,
+    370.85,
+    370.412,
+    370.437,
+    370.857,
+    371.63,
+    372.687,
+    373.97,
+    375.416,
+    376.967,
+    378.568,
+    380.16
+   ],
+   "close": [
+    383.067,
+    388.298,
+    392.424,
+    395.511,
+    397.682,
+    399.005,
+    399.59,
+    399.531,
+    398.921,
+    397.86,
+    396.435,
+    394.753,
+    392.898,
+    390.969,
+    389.07,
+    387.288
+   ],
+   "reach": [
+    10.15,
+    3.253
+   ]
+  }
+ ],
+ "brows": [],
+ "mouth": {
+  "closed": "mouth",
+  "shapes": {
+   "a": "mouth_a",
+   "i": "mouth_i",
+   "u": "mouth_u",
+   "e": "mouth_e",
+   "o": "mouth_o"
+  },
+  "line": 487,
+  "centre": 473.5,
+  "open_at": 0.12,
+  "jaw": 3.3
+ },
+ "sways": [
+  {
+   "name": "hair",
+   "from": 525.5,
+   "to": 943,
+   "reach": 20.875,
+   "quick": 5.5,
+   "settle": 0.32
+  },
+  {
+   "name": "ear_l",
+   "from": 226,
+   "to": 70,
+   "reach": 7.5,
+   "quick": 13,
+   "settle": 0.45
+  },
+  {
+   "name": "ear_r",
+   "from": 229,
+   "to": 71,
+   "reach": 7.5,
+   "quick": 13,
+   "settle": 0.45
+  }
+ ],
+ "credits": [
+  "AI-generated character art.",
+  "Concept art made with Grok xAi.",
+  "Brought to KaliburForge by Sandekka.",
+  "Made into a character by KaliburForge 0.1.0a9, using the secretary Qwen3VL-8B-Instruct-Q4_K_M; the drawing model animagine-xl-4.0-opt; the cut-out model in models/cutout; repainting by animagine-xl-4.0-opt.",
+  "The models named above are not part of KaliburOfKuda and do not come with it: THIRD_PARTY.md names each one and its licence."
+ ]
+}
