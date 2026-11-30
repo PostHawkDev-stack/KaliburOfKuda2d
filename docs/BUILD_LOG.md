@@ -2,6 +2,23 @@
 
 Each version: what was built, what was proven, and what was not. Newest first.
 
+## 0.1.0a23 (2026-11-30): the research notes
+
+- **Asked for by the owner:** the research notes, "going from what we built in HanaFolder which was the first
+  version to the PostHawk version then the standalone KaliburOFKuda where we attempted to get 2.5d/3d working
+  and then ultimately took the experience and made KaliburOfKuda2d". She connected the first app's folder so
+  that the first rig could be read as it was built.
+- **New `docs/DEV_NOTES.md`:** the road in one table; each of the five earlier tries (what it was, what went
+  wrong, why it was left, what it handed on); what the road taught; this version's own problems and fixes,
+  sorted by subject, each with how sure it is; what is still open.
+- **Read for it:** the first rig's files and README (read only; nothing in that folder was changed), PostHawk's
+  build log (steps 55, 56 and 65), the build logs and roadmaps of V3, V4 and V5, and this log and roadmap.
+  Nothing of the earlier versions was run again, and the page says so.
+- README lists the new page; `PROVENANCE.md` has its line. Nothing in the programs changed.
+
+**Proven** (build workspace): all checks pass with the stand-ins. **Not proven**: not run on the owner's
+computer.
+
 ## 0.1.0a22 (2026-11-29): where PostHawk lives
 
 - The repository was made by the owner, private for now: https://github.com/PostHawkDev-stack/KaliburOfKuda2d.

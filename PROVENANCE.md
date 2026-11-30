@@ -59,6 +59,7 @@ Read for facts, never for code:
 | `docs/ARCHITECTURE.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |
 | `docs/ART_RULES.md` | The rules from V5, rewritten for this project. |
 | `docs/BUILD_LOG.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |
+| `docs/DEV_NOTES.md` | Written new for KaliburOfKuda 2D (0.1.0a23), from the build logs of this and the earlier versions. |
 | `docs/FORGE.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |
 | `docs/REMOTE_CONTROL.md` | Carried over from KaliburOfKuda V5 (5.0.0a15), our own code (written for V3). |
 | `docs/RIG_FORMAT.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |

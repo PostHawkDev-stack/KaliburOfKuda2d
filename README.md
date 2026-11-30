@@ -14,7 +14,7 @@ A free 2D avatar engine for streamers, with its own maker.
 Everything here is our own code under the MIT licence (see `LICENSE` and `PROVENANCE.md`): a free alternative
 to commercial avatar programs such as Live2D, made from nothing of theirs.
 
-This is version **0.1.0a22**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
+This is version **0.1.0a23**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
 
 ## What comes with it, and what does not
 
@@ -113,6 +113,7 @@ one before it aside under a name that says when.
 | `docs/ART_RULES.md` | the rules for every character |
 | `docs/ROADMAP.md` | what comes next, and what is known to be wrong |
 | `docs/BUILD_LOG.md` | each version: what was built, what was proven |
+| `docs/DEV_NOTES.md` | the research notes: the road from the first rig to this one, and each problem with its cause and fix |
 | `TESTED_ON.md` | the hardware and models it was built with |
 | `THIRD_PARTY.md` | what it uses that is someone else's, and their licences |
 | `PROVENANCE.md` | where every file comes from |
