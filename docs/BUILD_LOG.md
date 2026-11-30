@@ -2,6 +2,14 @@
 
 Each version: what was built, what was proven, and what was not. Newest first.
 
+## 0.1.0a22 (2026-11-29): where PostHawk lives
+
+- The repository was made by the owner, private for now: https://github.com/PostHawkDev-stack/KaliburOfKuda2d.
+  Its first commit was read back from her computer: 127 files, each the same as the build, byte for byte, with
+  nothing of her own in it (no `data`, `logs`, `rigs`, `jobs` or `models`).
+- README has a new part, "Showing her in PostHawk", with PostHawk's address (https://github.com/PostHawkDev-stack/PostHawk).
+  Nothing in the programs changed.
+
 ## 0.1.0a21 (2026-11-29): ready for git, and the day's runs written down
 
 - **New `.gitattributes`:** one rule, `* -text`, which tells git to keep every file exactly as it is. GitHub

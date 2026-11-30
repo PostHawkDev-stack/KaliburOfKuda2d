@@ -14,7 +14,7 @@ A free 2D avatar engine for streamers, with its own maker.
 Everything here is our own code under the MIT licence (see `LICENSE` and `PROVENANCE.md`): a free alternative
 to commercial avatar programs such as Live2D, made from nothing of theirs.
 
-This is version **0.1.0a21**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
+This is version **0.1.0a22**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
 
 ## What comes with it, and what does not
 
@@ -62,6 +62,14 @@ Three ways, all in KaliburOfKuda's window:
   background colour.
 - **The see-through window**: only the avatar, over your desktop, for a Display Capture or just to have her
   there.
+
+## Showing her in PostHawk
+
+PostHawk (https://github.com/PostHawkDev-stack/PostHawk) is a free AI streamer program by the same author. It can show a
+KaliburOfKuda character on a stream and move her with the show: her mouth with the AI's voice, a thinking look
+while it works on a reply, and her moods and emotes from what it says. Put the two folders side by side and
+press **Open KaliburOfKuda** on PostHawk's Studio page; PostHawk's own guide has the rest. KaliburOfKuda needs
+nothing of PostHawk's and runs without it.
 
 ## What a drawing needs
 
