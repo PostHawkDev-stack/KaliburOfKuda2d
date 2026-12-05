@@ -15,15 +15,22 @@ gets printed (the libraries are chatty) is not an answer and goes to the Forge's
     {"do": "unload"}                         let go of the models (the card's memory is given back)
     {"do": "bye"}
 
-The models are files on this computer; nothing is fetched (the Forge starts this helper with the libraries told
-to stay offline). Half precision is used when the card is quick at it (newer than NVIDIA's GTX 10 and Quadro P
+The models are files on this computer; nothing is fetched. That is kept three ways: the Forge starts this helper
+with the libraries told to stay offline, this file tells them so itself before any of them is loaded (for when
+it is started some other way), and every model is opened with "local files only". Half precision is used when the card is quick at it (newer than NVIDIA's GTX 10 and Quadro P
 lines), full precision otherwise; whichever, each model is moved onto the card only while it works, so a
 24 GB card holds the drawing model at full precision and a 12 GB card holds it at half.
 """
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
+
+# Told before any model library is loaded, and whoever started this helper: stay offline. (Both libraries read
+# these when they are first imported, which happens further down, only when a model is asked for.)
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 MARK = "@@kalibur@@ "
 
@@ -106,8 +113,9 @@ class Models:
             if config and (Path(config) / "model_index.json").is_file():
                 pipe = StableDiffusionXLPipeline.from_single_file(str(model), config=str(config),
                                                                   local_files_only=True, torch_dtype=kind)
-            else:
-                pipe = StableDiffusionXLPipeline.from_single_file(str(model), torch_dtype=kind)
+            else:                               # no settings folder: still this computer only, never a download
+                pipe = StableDiffusionXLPipeline.from_single_file(str(model), local_files_only=True,
+                                                                  torch_dtype=kind)
         except Exception as e:
             raise Problem("The drawing model could not be opened. It needs its small settings files beside it "
                           "(models\\brain\\config): \"Set up the maker.bat\" fetches them. What the library "

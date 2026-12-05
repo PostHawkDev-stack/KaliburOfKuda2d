@@ -164,6 +164,25 @@ class Launcher(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(pc.ran[0][0], ["this", "run_tests.py"])
 
+    def test_every_group_that_draws_is_skipped_whole_on_a_python_that_cannot_draw(self):
+        """2026-12-03: on a Python with no numpy one group failed where it should have said it was skipped (a
+        set of checks in tests/test_forge.py drew its test picture before asking). Each group that draws is run
+        here with numpy and OpenCV hidden from it: it must end well, having said what it skipped. Ending
+        well is judged as run_tests.py judges it (see the check on that below)."""
+        hidden = ("import sys, runpy\nfor name in ('numpy', 'cv2', 'PIL'):\n    sys.modules[name] = None\n"
+                  "sys.argv = [sys.argv[1]]\nsys.path.insert(0, sys.argv[0].rpartition('tests')[0] + 'tests')\nrunpy.run_path(sys.argv[0], run_name='__main__')\n")
+        import run_tests
+        groups = [p for p in sorted((support.ROOT / "tests").glob("test_*.py"))
+                  if p.name != Path(__file__).name and "skipUnless(support.DRAWS" in p.read_text(encoding="utf-8")]
+        self.assertGreaterEqual(len(groups), 3)
+        for group in groups:
+            done = subprocess.run([sys.executable, "-c", hidden, str(group)], capture_output=True, text=True,
+                                  timeout=180, env=dict(os.environ, KALIBUR_STAND_IN="1"))
+            said = done.stdout + done.stderr
+            self.assertTrue(run_tests.went_well(done.returncode, said),
+                            f"{group.name} without numpy ended with code {done.returncode}:\n{said[-1500:]}")
+            self.assertIn("skipped", said, group.name)
+
     def test_a_real_look_at_this_python(self):
         version, missing = L.probe(sys.executable, ("json", "surely_no_such_module_here"))
         self.assertEqual(version, tuple(sys.version_info[:2]))
@@ -176,6 +195,40 @@ class Launcher(unittest.TestCase):
                 f"sys.path.insert(0, {str(support.ROOT)!r})\nimport start_kalibur\nprint('ok')")
         done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
         self.assertEqual(done.stdout.strip(), "ok", done.stderr)
+
+
+class Counting(unittest.TestCase):
+    def test_checks_are_counted_the_same_whether_or_not_python_counts_the_skipped_ones(self):
+        """2026-12-03, the owner's computer: 202 checks were there and the summary said 199 ran and 2 were
+        skipped. Its Python (3.12.1) leaves skipped checks out of "Ran N tests"; others count them in."""
+        import run_tests
+        listed = ("test_a (x.A.test_a) ... ok\n"
+                  "test_b (x.A.test_b)\nWhat it is about, on a line of its own. ... ok\n"
+                  "test_c (x.A.test_c) ... skipped 'this is about other systems'\n"
+                  "\n" + "-" * 70 + "\n")
+        left_out = listed + "Ran 2 tests in 0.1s\n\nOK (skipped=1)\n"
+        counted_in = listed + "Ran 3 tests in 0.1s\n\nOK (skipped=1)\n"
+        for said in (left_out, counted_in):
+            self.assertEqual(run_tests.count_checks(said), (3, ["this is about other systems"]))
+        self.assertEqual(run_tests.count_checks("test_a (x.A.test_a) ... ok\nRan 1 test in 0.1s\n\nOK\n"), (1, []))
+        self.assertEqual(run_tests.count_checks("Stopped after 10 minutes without finishing."), (0, []))
+        cut = "test_a (x.A.test_a) ... Exception in thread T:\nok\nRan 4 tests in 0.1s\n"
+        self.assertEqual(run_tests.count_checks(cut), (4, []), "a broken-up list never lowers Python's own count")
+
+    def test_a_group_skipped_whole_is_not_called_a_failure(self):
+        """2026-12-04, the owner's computer: with numpy hidden, a group whose every check was skipped ended
+        with code 5 and "NO TESTS RAN (skipped=7)" under Python 3.12.1, and would have been called FAILED."""
+        import run_tests
+        whole = ("test_a (x.A.test_a) ... skipped 'numpy and OpenCV are not installed in this Python'\n\n"
+                 + "-" * 70 + "\nRan 0 tests in 0.000s\n\nNO TESTS RAN (skipped=1)\n")
+        self.assertTrue(run_tests.went_well(0, "Ran 3 tests in 0.1s\n\nOK\n"))
+        self.assertTrue(run_tests.went_well(5, whole))
+        self.assertEqual(run_tests.count_checks(whole)[0], 1)
+        self.assertFalse(run_tests.went_well(5, "Ran 0 tests in 0.000s\n\nNO TESTS RAN\n"), "an empty group")
+        self.assertFalse(run_tests.went_well(5, "Ran 0 tests in 0.000s\n\nNO TESTS RAN (skipped=0)\n"))
+        self.assertFalse(run_tests.went_well(1, whole), "any other code is a failure")
+        self.assertFalse(run_tests.went_well(1, "Ran 3 tests in 0.1s\n\nFAILED (failures=1)\n"))
+        self.assertFalse(run_tests.went_well(-1, "Stopped after 10 minutes without finishing."))
 
 
 if __name__ == "__main__":

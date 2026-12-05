@@ -11,10 +11,16 @@ A free 2D avatar engine for streamers, with its own maker.
   draws her open mouths, and works out how she moves. You decide at two gates: once on her drawing, once on her
   rig.
 
+![Makiyama, the default character, blinking and talking in KaliburOfKuda 2D](docs/makiyama.gif)
+
+*Makiyama, the default character, moving in KaliburOfKuda 2D with "Test talking" pressed (no microphone, no
+sound). She was made from one drawing by KaliburForge. AI-generated character art: her
+`default/Makiyama/CREDITS.txt` says how she was made.*
+
 Everything here is our own code under the MIT licence (see `LICENSE` and `PROVENANCE.md`): a free alternative
 to commercial avatar programs such as Live2D, made from nothing of theirs.
 
-This is version **0.1.0a24**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
+This is version **0.1.0a28**, an early build. `docs/BUILD_LOG.md` says what has been proven and what has not.
 
 ## What comes with it, and what does not
 
@@ -22,7 +28,7 @@ This is version **0.1.0a24**, an early build. `docs/BUILD_LOG.md` says what has 
 |---|---|
 | The engine (`kalibur2d`) and its program (`kalibur2d_app`) | Any AI model |
 | KaliburForge (`kaliburforge`, `kaliburforge_app`) | Any model library (PyTorch and the rest) |
-| The checks (`tests`: 202 of them) | Anyone's art, except the one default character (`default\`), who carries her own credits |
+| The checks (`tests`: 212 of them) | Anyone's art, except the one default character (`default\`), who carries her own credits |
 
 KaliburForge works **without any AI model**: give it a finished drawing and its own ways make the rig. Three
 kinds of model can be added to do more (write a job sheet from your description, draw her from your sketch,
@@ -31,7 +37,9 @@ it was built with and the computer they ran on, and `THIRD_PARTY.md` whose they 
 
 ## Starting (Windows)
 
-1. Have Python 3.11 or newer (https://www.python.org/downloads/, tick "Add python.exe to PATH") with numpy
+1. Have Python 3.11 or newer (https://www.python.org/downloads/, tick "Add python.exe to PATH"). Any of 3.11 to
+   3.14 runs it; if you are installing one now, take 3.12, which is the one the .bat files name when they find
+   no Python and the one the maker's own set-up likes best. It needs numpy
    and OpenCV: `python -m pip install numpy opencv-python-headless`. For the microphone add `soundcard`; for
    Spout2 add `SpoutGL`.
 2. Double-click **Run the tests.bat**. It checks everything on your computer and says in plain words how it
@@ -86,8 +94,9 @@ Heavier line art and flat, bright colours (the look of manga and of games drawn 
 
 These are built into KaliburForge and hold for anything made or shared with it (`docs/ART_RULES.md`):
 
-- **No minors.** Tags for characters who are, or read as, minors are taken out of every job sheet. (It reads
-  words, not pictures: `docs/ART_RULES.md` says what that can and cannot catch.) Beyond that,
+- **No minors.** Tags for characters who are, or read as, minors are taken out of every job sheet. Its base
+  list of words is sealed: if that list is edited, KaliburForge does not run until it is put back. (It reads
+  words, not pictures, and it is open code: `docs/ART_RULES.md` says what that can and cannot do.) Beyond that,
   what you make is yours to decide. (The default character is an adult and is not sexualized.)
 - **The rest is yours to answer for:** the right to every picture you bring in, real people's likenesses,
   other people's characters, and what a finished drawing shows. `docs/ART_RULES.md` says where the programs'

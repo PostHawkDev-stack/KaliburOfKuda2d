@@ -30,7 +30,11 @@ def main(argv=None):
     parser.add_argument("--home", default=None)
     args = parser.parse_args(argv)
     places = Places(args.home)
-    forge = Forge(places, log=print)
+    try:
+        forge = Forge(places, log=print)
+    except ForgeError as e:
+        print(f"\nIt could not be done: {e}")
+        return 1
     if args.plain:
         for key in ("use_secretary", "use_brain", "use_finish"):
             forge.settings.values[key] = False

@@ -45,7 +45,11 @@ def main(argv=None):
         print(words, flush=True)
         lines.append(words)
 
-    forge = Forge(places, log=lambda words: None)
+    try:
+        forge = Forge(places, log=lambda words: None)
+    except ForgeError as e:
+        say(str(e))
+        return 1
     forge.progress = lambda share, words: print(f"     ... {words}", flush=True)
     report, found = forge.report()
     say("WHAT IS HERE")

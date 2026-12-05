@@ -307,6 +307,7 @@ Version numbers are this project's (`docs/BUILD_LOG.md`). All of these are from 
 | Expressions beyond her mood | A mood shows in how she moves and in her smile, brows and lids. Nothing else is drawn yet. |
 | The marking window's ear boxes | Not tried on a real character. |
 | The no-minors filter of 0.1.0a19 | Not run on the owner's computer. |
+| The seal on the base no-minors list (0.1.0a27) | It stops the list being edited quietly; it cannot stop someone who rewrites the check or the seal. Said in `docs/ART_RULES.md`. |
 | A fresh computer | Nobody but the owner has installed it. |
 | Whether a 3D body can read as a drawing | Not answered. One way of making one did not (section 7). |
 

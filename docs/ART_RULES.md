@@ -3,9 +3,14 @@
 These hold for every character made with KaliburForge or shared with KaliburOfKuda 2D: the made-up test
 critter, the default character, and anything you share.
 
-What you draw is otherwise yours to decide: the project's owner does not want to be the one censoring other
-people's art, and the wider tag filter that was in place while the default character was being made (so that
-she would be an adult and not sexualized, as she is) was taken out by the owner once she was done.
+One thing is refused for everyone: KaliburForge will not make a character who is, or reads as, a minor
+(rule 1). That check is built in, no setting turns it off, and its base list of words is sealed: if the list
+is edited, KaliburForge does not run until the list is put back as it was shipped.
+
+Beyond that, what you draw is yours to decide: the project's owner does not want to be the one censoring other
+people's art. While the default character was being made, a wider list of barred tags was in place so that
+she would be an adult and not sexualized, as she is. The owner took that wider list out once she was done; the
+no-minors check stayed.
 
 1. **No minors.** KaliburForge does not make characters who are, or read as, minors. Tags that say so are left
    out of every job sheet, whoever wrote them, and said.
@@ -73,7 +78,16 @@ This page is plain words, not legal advice. The terms themselves are in `LICENSE
   word for an age, is not caught by it. `NEVER` tells the drawing model not to draw one all the same, and gate 1
   is where a person looks at the drawing before a rig is made from it.
 - The list errs toward leaving out. "school uniform" is let through, "high school" and younger schools are
-  not. A word left out by mistake can be said another way; add to `MINORS` freely, and do not prune it.
+  not. A word left out by mistake can be said another way.
+- **The base list is sealed.** `MINORS`, `MINORS_WHOLE`, `MINORS_ANYWHERE`, the age (`ADULT`, 18) and the
+  minors' words the drawing model is always told not to draw (`NEVER_MINORS`) have a SHA-256 seal (`SEAL`,
+  `check_seal` in `kaliburforge/secretary.py`). Before a tag is judged, a prompt is written or a job is
+  started, the seal is checked, and so is that the checker still refuses every word on the list. If a word
+  was changed, added or taken out, KaliburForge says so and does not run until `secretary.py` is put back
+  as it came. Words of your own go in `ALSO_REFUSED`, which is not sealed: add to it freely.
+- **What the seal cannot do.** The program is open code: someone who rewrites the check itself, or the seal
+  with it, has made a different program and answers for it. The seal stops the list being shortened quietly
+  or by mistake; it does not make the program tamper-proof, and nothing could.
 - `kaliburforge/pipeline.py` writes the credit line into every rig's `CREDITS.txt` and `rig.json`.
 - `tests/test_models.py` and `tests/test_forge_window.py` check both.
 

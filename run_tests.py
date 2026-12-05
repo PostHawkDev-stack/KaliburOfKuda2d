@@ -46,6 +46,35 @@ ABOUT = {
 }
 
 
+RESULT = re.compile(r"\.\.\. (?:ok|FAIL|ERROR|skipped '[^']*'|expected failure|unexpected success)\s*$", re.MULTILINE)
+
+
+def count_checks(out):
+    """(how many checks a group holds, why each skipped one was skipped), from what the group printed.
+    Python's own "Ran N tests" line counts the skipped checks in most versions and leaves them out in a few
+    (seen with 3.12.1 on the owner's computer, 2026-12-03: 11 checks listed, one of them skipped, "Ran 10
+    tests"). So the checks listed one by one are counted too: when they come to N plus the skipped ones, N
+    left them out and they are added back. Every group is then counted the same way under every Python."""
+    found = re.findall(r"Ran (\d+) tests?", out)
+    ran = int(found[-1]) if found else 0
+    skips = re.findall(r"\.\.\. skipped '([^']*)'", out)
+    if skips and len(RESULT.findall(out)) == ran + len(skips):
+        ran += len(skips)
+    return ran, skips
+
+
+def went_well(code, out):
+    """True when a group ended well. Python says so with exit code 0. A few versions (seen with 3.12.1 on the
+    owner's computer, 2026-12-04) end with code 5 and "NO TESTS RAN (skipped=N)" when every check in a group
+    was skipped, because they leave skipped checks out of the count and then find none: that is a group that
+    was skipped whole, not one that failed. Code 5 with nothing skipped (a group with no checks in it) and
+    every other code are failures."""
+    if code == 0:
+        return True
+    return code == 5 and re.search(r"NO TESTS RAN \(skipped=[1-9]\d*\)\s*$", out.strip()) is not None \
+        and "FAILED" not in out
+
+
 def main():
     tests = sorted((ROOT / "tests").glob("test_*.py"))
     print(f"KaliburOfKuda self-check, using Python {sys.version.split()[0]} ({sys.executable})")
@@ -66,13 +95,11 @@ def main():
             out, code = (r.stdout or "") + (r.stderr or ""), r.returncode
         except subprocess.TimeoutExpired:
             out, code = "Stopped after 10 minutes without finishing.", -1
-        found = re.findall(r"Ran (\d+) tests?", out)
-        count = int(found[-1]) if found else 0
+        count, skips = count_checks(out)
         total += count
-        skips = re.findall(r"\.\.\. skipped '([^']*)'", out)
         for why in skips:
             skipped[why] = skipped.get(why, 0) + 1
-        ok = code == 0
+        ok = went_well(code, out)
         if not ok:
             failed.append(name)
         note = ""

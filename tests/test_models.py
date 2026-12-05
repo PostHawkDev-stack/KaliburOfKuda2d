@@ -4,12 +4,14 @@ llama.py, painter.py, jobs.py, setup.py, forge.py). No model is needed, or used:
 answers as llama-server does, tests/support/stand_in_painter.py as the painting helper does. The checks that
 draw need numpy and OpenCV."""
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import support  # noqa: E402
@@ -357,6 +359,57 @@ class PaintingHelper(unittest.TestCase):
         self.assertIsNotNone(process.poll(), "the helper has ended")
         self.assertIn("a chatty line that is not an answer", (folder / "helper.log").read_text(encoding="utf-8"))
 
+    def test_the_real_helper_never_lets_a_model_library_go_online(self):
+        """2026-12-03: with no settings folder beside the drawing model, the helper opened it without "local
+        files only", so the library was free to fetch what it missed. Read from the helper's own text (every
+        model it opens), then seen with stand-in libraries that write down how they were asked."""
+        import ast
+        worker = support.ROOT / "workers" / "paint_worker.py"
+        opened = [node for node in ast.walk(ast.parse(worker.read_text(encoding="utf-8")))
+                  if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                  and node.func.attr in ("from_pretrained", "from_single_file")]
+        self.assertGreaterEqual(len(opened), 5)
+        for call in opened:
+            local = [k.value for k in call.keywords if k.arg == "local_files_only"]
+            self.assertTrue(local and isinstance(local[0], ast.Constant) and local[0].value is True,
+                            f"line {call.lineno} opens a model without local_files_only=True")
+        folder = Path(tempfile.mkdtemp())
+        (folder / "torch").mkdir()
+        (folder / "torch" / "__init__.py").write_text(
+            "float32 = 'float32'\nfloat16 = 'float16'\n"
+            "class cuda:\n    @staticmethod\n    def is_available():\n        return False\n", encoding="utf-8")
+        (folder / "diffusers").mkdir()
+        (folder / "diffusers" / "__init__.py").write_text(
+            "import json, os\nASKED = []\n"
+            "class _Scheduler:\n    config = {}\n"
+            "class _Pipe:\n    scheduler = _Scheduler()\n    def set_progress_bar_config(self, **kw):\n        pass\n"
+            "class StableDiffusionXLPipeline:\n    @staticmethod\n    def from_single_file(model, **kw):\n"
+            "        ASKED.append({'offline': [os.environ.get('HF_HUB_OFFLINE'), os.environ.get('TRANSFORMERS_OFFLINE')],\n"
+            "                      'local': kw.get('local_files_only'), 'config': kw.get('config')})\n"
+            "        return _Pipe()\n"
+            "class EulerAncestralDiscreteScheduler:\n    @staticmethod\n    def from_config(config):\n"
+            "        return _Scheduler()\n", encoding="utf-8")
+        model = folder / "model.safetensors"
+        model.write_bytes(b"not a model")
+        config = folder / "config"
+        config.mkdir()
+        (config / "model_index.json").write_text("{}", encoding="utf-8")
+        script = ("import importlib.util, json, sys\n"
+                  "sys.path.insert(0, sys.argv[1])\n"
+                  "spec = importlib.util.spec_from_file_location('paint_worker', sys.argv[2])\n"
+                  "worker = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(worker)\n"
+                  "worker.Models().drawing(sys.argv[3], None)\n"
+                  "worker.Models().drawing(sys.argv[3], sys.argv[4])\n"
+                  "import diffusers\nprint(json.dumps(diffusers.ASKED))\n")
+        env = {k: v for k, v in os.environ.items() if k not in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE")}
+        r = subprocess.run([sys.executable, "-c", script, str(folder), str(worker), str(model), str(config)],
+                           capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        asked = json.loads(r.stdout.strip().splitlines()[-1])
+        self.assertEqual(asked, [{"offline": ["1", "1"], "local": True, "config": None},
+                                 {"offline": ["1", "1"], "local": True, "config": str(config)}],
+                         "started with nothing set, with and without the settings folder: offline both times")
+
     def test_a_helper_that_cannot_start_or_dies_says_so(self):
         from kaliburforge.painter import Painter
         folder = Path(tempfile.mkdtemp())
@@ -527,6 +580,106 @@ class WholeJob(unittest.TestCase):
         with self.assertRaises(ForgeError) as caught:
             forge.draw(job)
         self.assertIn("Mark your picture as already finished", str(caught.exception))
+
+
+class Seal(unittest.TestCase):
+    """The owner's rule (2026-12-04): if the base no-minors list is edited, KaliburForge does not run until it
+    is put back. Words of one's own go in ALSO_REFUSED, which is not sealed."""
+    SHIPPED = "41327a4d4cdd1d13221b02b467445897a1c6a79d75e97d5766fca65ccfddfd55"      # a second copy, kept here
+
+    def refused(self, how=None):
+        for ask in (lambda: secretary.minor("long hair"), lambda: secretary.barred("long hair"),
+                    lambda: secretary.tidy_sheet({}), lambda: secretary.plain_sheet("green eyes"),
+                    lambda: secretary.prompt_of(secretary.plain_sheet(""))):
+            with self.assertRaises(ForgeError) as caught:
+                ask()
+            self.assertIn("KaliburForge will not run", str(caught.exception))
+            self.assertIn("ALSO_REFUSED", str(caught.exception))
+            if how:
+                self.assertIn(how, str(caught.exception))
+
+    def test_as_shipped_the_seal_holds_and_the_work_goes_on(self):
+        self.assertEqual(secretary.SEAL, self.SHIPPED, "the base list or its seal was changed: both copies of "
+                         "the seal (here and in secretary.py) change only when the owner changes the list")
+        self.assertEqual(secretary.seal_now(), secretary.SEAL)
+        secretary.check_seal()
+        self.assertTrue(secretary.minor("ch1ld"))
+        self.assertFalse(secretary.minor("long hair"))
+        self.assertIn("long hair", secretary.prompt_of(secretary.plain_sheet("long hair"))[0])
+
+    def test_any_edit_to_the_base_list_stops_it_until_it_is_put_back(self):
+        edits = {"a word taken out": ("MINORS", tuple(w for w in secretary.MINORS if w != "loli")),
+                 "a word added": ("MINORS", secretary.MINORS + ("zzz",)),
+                 "a word changed": ("MINORS", ("chilled",) + secretary.MINORS[1:]),
+                 "the list emptied": ("MINORS", ()),
+                 "the short forms emptied": ("MINORS_WHOLE", ()),
+                 "the other writing shortened": ("MINORS_ANYWHERE", secretary.MINORS_ANYWHERE[:-1]),
+                 "the age moved": ("ADULT", 16),
+                 "the drawing model's words shortened": ("NEVER_MINORS", ("child",))}
+        for what, (name, value) in edits.items():
+            with self.subTest(what):
+                with mock.patch.object(secretary, name, value):
+                    self.refused("a word was changed, added or taken out")
+                secretary.check_seal()                  # put back: it runs again
+                self.assertTrue(secretary.minor("toddler"))
+
+    def test_a_whole_list_that_is_no_longer_kept_stops_it_too(self):
+        import re
+        with mock.patch.object(secretary, "NEVER", [w for w in secretary.NEVER if w != "loli"]):
+            self.refused("taken out of NEVER")
+        with mock.patch.object(secretary, "_MINORS", re.compile(r"\b(nothing at all)", re.I)):
+            self.refused("no longer kept")
+        with mock.patch.object(secretary, "_a_young_age", lambda tag: False):
+            self.refused("no longer kept")
+        with mock.patch.object(secretary, "_reads_as_minor", lambda tag: False):
+            self.refused("no longer kept")
+        with mock.patch.object(secretary, "_reads_as_minor", lambda tag: True):
+            self.refused("no longer tells an adult from a minor")
+        secretary.check_seal()
+
+    def test_the_real_file_edited_by_hand(self):
+        """secretary.py itself, copied and edited as someone would: a word of one's own in ALSO_REFUSED is kept
+        and it runs; a word taken out of the base list and it does not."""
+        source = (support.ROOT / "kaliburforge" / "secretary.py").read_text(encoding="utf-8")
+        errors = (support.ROOT / "kaliburforge" / "errors.py").read_text(encoding="utf-8")
+        ask = ("import sys\nsys.path.insert(0, sys.argv[1])\nfrom edited import secretary as s\n"
+               "try:\n    print('minor' if s.minor(sys.argv[2]) else 'let through')\n"
+               "except Exception as e:\n    print(type(e).__name__, e)\n")
+        cases = [("as it is", lambda t: t, "zzkind", "let through"),
+                 ("a word of one's own", lambda t: t.replace("ALSO_REFUSED = ()", 'ALSO_REFUSED = ("zzkind",)'),
+                  "zzkind hair", "minor"),
+                 ("a base word taken out", lambda t: t.replace('"toddler", ', "", 1), "long hair",
+                  "ForgeError KaliburForge will not run")]
+        for what, edit, tag, wanted in cases:
+            with self.subTest(what):
+                folder = Path(tempfile.mkdtemp())
+                (folder / "edited").mkdir()
+                (folder / "edited" / "__init__.py").write_text("", encoding="utf-8")
+                (folder / "edited" / "errors.py").write_text(errors, encoding="utf-8")
+                changed = edit(source)
+                self.assertTrue(what == "as it is" or changed != source, "the edit must have changed the file")
+                (folder / "edited" / "secretary.py").write_text(changed, encoding="utf-8")
+                done = subprocess.run([sys.executable, "-c", ask, str(folder), tag], capture_output=True,
+                                      text=True, timeout=60, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+                self.assertIn(wanted, done.stdout, done.stdout + done.stderr)
+
+    def test_no_maker_is_made_and_no_window_opens(self):
+        with mock.patch.object(secretary, "MINORS", secretary.MINORS[:-1]):
+            if support.DRAWS:
+                from kaliburforge import forge as forge_module
+                from kalibur2d_app.paths import Places
+                with self.assertRaises(ForgeError):
+                    forge_module.Forge(Places(tempfile.mkdtemp()))
+                from kaliburforge_app import main as forge_main
+                home = tempfile.mkdtemp()
+                with mock.patch.object(forge_main, "missing_parts", lambda: []):
+                    self.assertEqual(forge_main.run(["--check", "--home", home]), 1)
+                said = "".join(p.read_text(encoding="utf-8") for p in Path(home).rglob("*") if p.is_file())
+                self.assertIn("KaliburForge will not start", said)
+                self.assertIn("is not as it was shipped", said)
+            else:
+                with self.assertRaises(ForgeError):
+                    secretary.check_seal()
 
 
 if __name__ == "__main__":

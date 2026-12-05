@@ -37,6 +37,7 @@ from .painter import Painter
 
 class Forge:
     def __init__(self, places, settings=None, log=None, cards=None):
+        secretary.check_seal()              # no maker at all when the base list for minors is not as shipped
         self.places = places
         self.settings = settings or setup.Settings(places.forge_settings)
         self.log = log or (lambda words: None)

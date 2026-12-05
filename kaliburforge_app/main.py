@@ -38,6 +38,12 @@ def run(argv=None):
              "Start it with \"Start KaliburForge.bat\": it looks for a Python that has them. README.md says how to "
              "add them to one.", quiet=check)
         return 1
+    try:
+        from kaliburforge import secretary
+        secretary.check_seal()
+    except Exception as e:
+        tell(places, "KaliburForge will not start", str(e), quiet=check)
+        return 1
     screen.sharp_on_windows()
     app = None
     try:

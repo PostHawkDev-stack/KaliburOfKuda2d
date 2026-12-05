@@ -2,6 +2,167 @@
 
 Each version: what was built, what was proven, and what was not. Newest first.
 
+## 0.1.0a28 (2026-12-05): Makiyama on the project's page
+
+- **Asked for by the owner.** The outside look had said a stranger sees no picture of what the engine does.
+  She sent the clip she had used to announce the project (13 seconds, Makiyama on black, moved by "Test
+  talking", KaliburOfKuda's own test, so no voice of anyone's; its frames were looked at: nothing but her), then
+  made a GIF of it herself and sent that: 315 by 450, 45 pictures, 3 seconds, about 3.2 MB.
+- **Added:** `docs/makiyama.gif`, her file byte for byte (it was searched for notes inside it: none but the
+  mark that makes it loop). The README shows it under the first description, with a line saying who she is,
+  how she is being moved, and that her art is AI-generated, pointing at her `CREDITS.txt`.
+- **The rule on shared pictures** was "only the default character's own files". It now names this one file
+  too, and nothing else: `tests/test_clean_room.py`, `PROVENANCE.md`.
+- **Checks:** 1 new (it is a plain GIF, under 5 MB, nothing written inside it, and the README says who she
+  is where it shows her). 212 checks.
+- **Not seen:** the page on GitHub with it (3.2 MB loads with the page).
+
+**Proven** (build workspace): all 212 checks pass with the stand-ins on Python 3.13; on Python 3.12 (no
+numpy) 124 ran and 88 were skipped.
+**The file as it first reached her computer was not her file.** The way files are sent from the build
+workspace wrote a signed Content Credentials note into the GIF on the way (about 6,000 bytes after its
+header, saying the assistant provided the file; the pictures after it unchanged). The read-back comparison
+showed it (3,246,090 bytes against 3,240,294), and the new check would have failed on it (it found "xmp"
+inside). She copied her own GIF over it. Read back after that: byte for byte hers.
+**Seen on the owner's computer** (2026-12-05, 05:32, Python 3.12.1, the real window toolkit): every group
+passes, "210 checks ran, and 2 were skipped", 212 in all; the clean-room group has its 11 checks.
+**For the next GitHub update:** the same will happen to this one file when the published copy is written,
+so she copies her own GIF there too, and it is compared before she commits.
+
+## 0.1.0a27 (2026-12-04): the base no-minors list is sealed
+
+- **Asked for by the owner.** The outside look had pointed at one sentence in `docs/ART_RULES.md`, which told
+  of a wider filter being taken out before it told what is still refused. A rewording was put to her that
+  said the check "cannot be switched off"; she answered that this does not hold, "as all someone would have
+  to do is edit the files", and asked whether it could be made to mend itself. Told plainly that open code
+  cannot be made tamper-proof, and offered a list that repairs itself, she chose instead (her words): "a tag
+  hash check so if the base list no minors gets edited it wont run unless resotred".
+- **Built:** `kaliburforge/secretary.py` has `SEAL`, the SHA-256 of the base list as shipped (`MINORS`,
+  `MINORS_WHOLE`, `MINORS_ANYWHERE`, the age `ADULT`, and `NEVER_MINORS`, the minors' words the drawing model
+  is always told not to draw), and `check_seal()`. It is asked before any tag is judged (`minor`, `barred`),
+  before a job sheet or a prompt is written (`tidy_sheet`, so `plain_sheet`, `job_sheet`, `mend`,
+  `prompt_of`), when a maker is made (`Forge`), and before KaliburForge's window opens. When the list is not
+  as shipped it says so in plain words, with what to do, and nothing runs; put back, it runs again.
+- **More than the hash,** since a whole list that is no longer used would pass a hash: the check also tries
+  every word of the base list, and an age under 18, against the checker itself, and an adult's age and an
+  everyday tag the other way; and it looks that the minors' words are still in `NEVER`.
+- **Words of one's own** used to be added to `MINORS` ("add to it freely"). That would now break the seal, so
+  they go in the new `ALSO_REFUSED`, which is checked like `MINORS` and is not sealed. (It was first
+  delivered under another name; the owner asked for a better one the same evening, and it was renamed
+  before anything was run.) `UNWANTED` is as it was.
+- **What it cannot do, said in the rules page and the README:** someone who rewrites the check, or writes a
+  new seal over the old one, has made a different program. The seal stops the list being shortened quietly
+  or by mistake. A second copy of the seal is in the checks, so "Run the tests.bat" fails when the list and
+  seal were changed together; that too can be edited.
+- **The sentence itself** now leads with what is refused, then that the rest is the maker's to decide, then
+  the wider list taken out, "the no-minors check stayed".
+- **Checks:** 5 new (`tests/test_models.py`, `Seal`): the seal as shipped and the work going on; eight kinds
+  of edit to the base list, each refused by every way in and running again once put back; a whole list no
+  longer kept (five ways); the real `secretary.py` copied and edited by hand (a word in `ALSO_REFUSED` kept
+  and running, a base word taken out and refused); no maker made and no window opened. 211 checks.
+- **Not changed:** what the list holds. Every tag refused or let through before is so now (the about 200
+  spellings and the 45 everyday tags of 0.1.0a19 and a24 pass unedited).
+
+**Proven** (build workspace): all 211 checks pass with the stand-ins on Python 3.13; on Python 3.11, 3.12
+and 3.14 (no numpy) every group passes or skips ("123 checks ran, and 88 were skipped").
+**Seen on the owner's computer** (2026-12-04, 19:16, Python 3.12.1, the real window toolkit): every group
+passes, "209 checks ran, and 2 were skipped", 211 in all; the models' group has its 24 checks.
+**A real job with the seal in place, the same evening:** she put a new character through KaliburForge from
+her own picture, with the real models: the secretary wrote the job sheet, gate 1 approved, her rig made
+three times (twice sent back with her own marks for ears, eyes, irises and mouth), tried out in
+KaliburOfKuda, gate 2 approved, packed into `rigs`. "She went through without issue" (her words). So the
+seal does not get in the way of ordinary work.
+**The real file edited, by her (19:21):** she changed one word of `MINORS` in her own
+`kaliburforge\secretary.py` for another and started KaliburForge. It did not open: a box titled "KaliburForge
+will not start" gave the words as written (her screenshot). She put the untouched file back and it "booted
+up without issue". Her file was then read: byte for byte the delivered one. **Not tried on her computer:** a
+word added, the age moved, a word of her own in `ALSO_REFUSED` (all held by the checks only).
+
+## 0.1.0a26 (2026-12-04): two loose ends from the outside look
+
+- **Asked for by the owner:** the two things still open from having the project looked over as a stranger
+  would see it.
+- **Which Python.** The README said "Python 3.11 or newer" and the seven .bat files say "Install Python 3.12"
+  when they find none. Both were true (the programs need 3.11 or newer, `MIN_PYTHON` in `start_kalibur.py`;
+  3.12 is the one to install if installing now), but side by side they read as a disagreement. The README's
+  first step now says both in one place: any of 3.11 to 3.14 runs it, take 3.12 if you are installing one.
+  The .bat files are unchanged.
+- **A group that failed where it should have skipped.** On a Python with no numpy,
+  `tests/test_forge.py` failed: its second set of checks (`Harder`) drew its test picture before asking
+  whether numpy was there. It now asks first, as the other sets in that file always did.
+- **Checks:** one new check (`tests/test_launcher.py`). It runs each group that draws (nine of them) in a
+  Python that has numpy and OpenCV hidden from it, and fails unless the group ends well and says what it
+  skipped. Tried against the file as it was: it fails, naming `test_forge.py`.
+
+- **What the new check then found on the owner's computer** (her run of 2026-12-04, 03:24, Python 3.12.1;
+  her report was read). It failed, and rightly: with numpy hidden, `test_engine.py` had every one of its 7
+  checks skipped and ended with code 5 and "NO TESTS RAN (skipped=7)". Python 3.12.1 leaves skipped checks
+  out of its count (the same habit met in 0.1.0a25), finds none and says so with code 5; the Pythons in
+  the build workspace (3.11, 3.12.3, 3.13, 3.14) end such a group with code 0, so it was not seen
+  there. `run_tests.py` took any code but 0 as a failure, so on a computer with Python 3.12.1 and no numpy
+  it would have called every drawing group FAILED. Not hers (her checks run in a Python that has numpy),
+  but a stranger's first run could have been.
+- **Mended:** `run_tests.py` has `went_well(code, out)`: code 0, or code 5 with "NO TESTS RAN (skipped=N)",
+  N at least 1, is a group that ended well. Code 5 with nothing skipped (an empty group) is still a failure.
+  The new check judges the nine groups the same way, and one more check holds `went_well` to those cases
+  with the words her Python printed. 206 checks.
+
+**Proven** (build workspace): all 206 checks pass with the stand-ins on Python 3.13; on Python 3.11, 3.12
+and 3.14, which have no numpy, every group passes or skips ("118 checks ran, and 88 were skipped").
+**Not proven in the workspace:** the code 5 ending itself, as no Python here does it; it is held by her
+report's own words.
+**Seen on the owner's computer** (2026-12-04, 03:32, Python 3.12.1, the real window toolkit): every group
+passes, "204 checks ran, and 2 were skipped", 206 in all. The group that had failed four minutes earlier
+("finding a Python that has what KaliburOfKuda needs") passes with its 13 checks. Inferred, not read: that
+`test_engine.py` ended with code 5 again and was taken as skipped whole (a passing check prints nothing of
+what it saw; nothing else changed between the two runs).
+
+## 0.1.0a25 (2026-12-03): the painting helper cannot go online
+
+- **Asked for by the owner:** she had both projects looked over the way a stranger would see them, and asked
+  for the one place it found where the painting helper might go online to be closed.
+- **What was found, checked against the file first:** `workers/paint_worker.py` opened the drawing model with
+  "local files only" when its settings folder (`models\brain\config`) was there, and without it when the
+  folder was missing. Without it, the library is free to fetch the settings it lacks from Hugging Face.
+- **How much of a hole it was:** the Forge already starts the helper with both model libraries told to stay
+  offline (`kaliburforge/painter.py`), so through the Forge no download is known to have happened, and none
+  is in the owner's logs that were read. The helper itself did not insist: started any other way, with that
+  folder missing, it could have fetched.
+- **Closed three ways:** the drawing model is opened with "local files only" whether or not the settings
+  folder is there; the helper tells both libraries to stay offline itself, before either is loaded, whoever
+  started it; and the Forge goes on telling them as before. With the folder missing the helper now says, as
+  it did through the Forge, that the settings files are needed and that "Set up the maker.bat" fetches them.
+  That set-up step, which the owner starts herself and which asks before each download, is still the only
+  thing in the project that downloads.
+- **Checks:** one new check (`tests/test_models.py`). It reads the helper's own text and fails if any model is
+  opened without "local files only" (there are five such places), then runs the real helper with stand-in
+  libraries that write down how they were asked: started with nothing set, with and without the settings
+  folder, it asks offline both times. It fails on the helper as it was.
+- **The count on the owner's computer, looked into** (her run of 2026-12-03, 17:12: "199 checks ran, and 2
+  were skipped", 201 in all, where the build workspace counted 202). Her report was read: the group
+  "the see-through window and Spout2" lists 11 checks by name, one of them skipped, and then says "Ran 10
+  tests". So nothing is missing on Windows: all 202 were there, and the Python the checks ran in (3.12.1)
+  leaves skipped checks out of its "Ran" line, which `run_tests.py` then subtracts the skipped ones from a
+  second time. *Seen in the report; that it is that Python version's doing is inferred* (PostHawk's checks,
+  run with Python 3.15 on the same computer, add up). The true figures for that run: 200 ran, 2 skipped.
+- **The summary mended** (asked for by the owner the same evening: "change the summary counting to reflect
+  whats happening so there isnt a discrepancy"). `run_tests.py` now also counts the checks a group lists one
+  by one (`count_checks`): when they come to the "Ran" number plus the skipped ones, that number had left the
+  skipped ones out, and they are added back. Each group's count and the total are then the same under every
+  Python. One new check (`tests/test_launcher.py`), with both kinds of "Ran" line. 204 checks now.
+- **Found on the way, not mended then (mended in 0.1.0a26):** on a Python with no numpy, the group "KaliburForge's own ways"
+  (`tests/test_forge.py`) fails where it should say it was skipped: its second set of checks (`Harder`)
+  draws its test picture before asking whether numpy is there. Seen in the build workspace on Python 3.11,
+  3.12 and 3.14, which have no numpy; never on the owner's computer, where the checks run in a Python that
+  has it. The other 23 groups pass or skip as they should there.
+
+**Proven** (build workspace): all 204 checks pass with the stand-ins on Python 3.13.
+**Seen on the owner's computer** (2026-12-04, 02:57, Python 3.12.1, the real window toolkit): every group
+passes, "202 checks ran, and 2 were skipped", 204 in all, as the README says; the see-through window and Spout2
+now reads "11 checks (1 skipped)" where it read 10, and the two new checks are among those that ran.
+**Not proven**: no real model was run, so that a real library obeys "local files only" as its documents say
+is taken from those documents.
+
 ## 0.1.0a24 (2026-11-30): the last look before publishing
 
 - **Asked for by the owner:** the four things still open on her list before publishing: the licences looked

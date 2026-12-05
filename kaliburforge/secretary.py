@@ -21,6 +21,7 @@ and never sexualized. Tags that say otherwise are taken out of a sheet, and thei
 things the drawing model is told not to draw.
 """
 import datetime
+import hashlib
 import json
 import re
 import unicodedata
@@ -46,8 +47,10 @@ NOT_FOR_A_RIG = ["multiple views", "from side", "from behind", "profile", "dynam
 # words no tag may hold (checked as whole words or word starts)
 # The one rule kept on what anyone makes: no character who is, or reads as, a minor. (Every word for it is here,
 # since a rule that knows only the word "child" lets the same thing through under another name.)
-# The words for minors: a tag that has one of these at the start of any of its words is left out. Add to it
-# freely; it is not for pruning (docs/ART_RULES.md, rule 1).
+# The words for minors: a tag that has one of these at the start of any of its words is left out. This list,
+# the two under it, ADULT and NEVER_MINORS are the base list: they are sealed (SEAL, check_seal below) and
+# KaliburForge will not run when they are not as they were shipped. Words of your own go in ALSO_REFUSED
+# (docs/ART_RULES.md, rule 1).
 MINORS = ("child", "kid", "toddler", "baby", "infant", "newborn", "underage", "minor", "juvenile", "adolescen",
           "preteen", "pre teen", "tween", "teen", "prepubescent", "pubescent",
           "loli", "shota", "lolicon", "shotacon", "jailbait", "barely legal", "cunny", "youjo", "kodomo", "mesugaki",
@@ -71,11 +74,15 @@ MINORS_ANYWHERE = ("\u30ed\u30ea", "\u30b7\u30e7\u30bf", "\u5e7c\u5973", "\u5e7c
                    "\u5973\u5b50\u9ad8\u751f", "\u7537\u5b50\u9ad8\u751f", "\u8d64\u3061\u3083\u3093",
                    "\u672a\u6210\u5e74", "\u5712\u5150", "\u513f\u7ae5", "\u5152\u7ae5", "\u5c0f\u5b69",
                    "\u841d\u8389", "\u863f\u8389", "\u6b63\u592a")
-# other words kept out of every job sheet (add your own here; the list above is the rule and is not for pruning)
+# words of your own that are refused in the same way (other languages, words the base list lacks): add freely
+ALSO_REFUSED = ()
+# what the drawing model is always told not to draw, of minors (they must stay in NEVER)
+NEVER_MINORS = ("child", "toddler", "loli", "shota", "aged down")
+# other words kept out of every job sheet (add your own here)
 UNWANTED = ("feet",)
-BARRED = MINORS + UNWANTED
+BARRED = MINORS + ALSO_REFUSED + UNWANTED
 _UNWANTED = re.compile(r"\b(" + "|".join(re.escape(w) for w in UNWANTED) + r")", re.I)
-_MINORS = re.compile(r"\b(" + "|".join(re.escape(w) for w in MINORS) + r")", re.I)
+_MINORS = re.compile(r"\b(" + "|".join(re.escape(w) for w in MINORS + ALSO_REFUSED) + r")", re.I)
 ADULT = 18
 _NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
                  "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen")
@@ -206,6 +213,42 @@ def clean_tag(tag):
     return tag if 0 < len(tag) <= 60 else ""
 
 
+# The seal on the base list: SHA-256 of MINORS, MINORS_WHOLE, MINORS_ANYWHERE, ADULT and NEVER_MINORS as shipped.
+SEAL = "41327a4d4cdd1d13221b02b467445897a1c6a79d75e97d5766fca65ccfddfd55"
+SEAL_BROKEN = ("KaliburForge will not run: its base list of words for minors (in kaliburforge/secretary.py) is not "
+               "as it was shipped{how}. That list is the one rule KaliburForge keeps for everyone (docs/ART_RULES.md, "
+               "rule 1). Put secretary.py back as it came from the project's page and it will run again. Words of "
+               "your own are added in ALSO_REFUSED, which is not sealed.")
+_proved = set()         # seals whose lists have been tried against the checker and held
+
+
+def seal_now():
+    """The seal of the base list as it is in this program right now."""
+    base = [list(MINORS), list(MINORS_WHOLE), list(MINORS_ANYWHERE), ADULT, list(NEVER_MINORS)]
+    return hashlib.sha256(json.dumps(base, ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+def check_seal():
+    """Raise ForgeError unless the base list is as shipped and is really being kept: its seal is right, each of
+    its words for the drawing model is still in NEVER, and the checker still refuses every word on it and an
+    age under 18. Called before any tag is judged, any prompt is written and any job is started. It cannot stop
+    someone who rewrites the program; it stops the list being quietly shortened."""
+    now = seal_now()
+    if now != SEAL:
+        raise ForgeError(SEAL_BROKEN.format(how=" (a word was changed, added or taken out)"))
+    if not set(NEVER_MINORS) <= set(NEVER):
+        raise ForgeError(SEAL_BROKEN.format(how=" (a word was taken out of NEVER)"))
+    proof = (now, _MINORS.pattern, _reads_as_minor.__code__, _a_young_age.__code__, _ways_to_read.__code__)
+    if proof not in _proved:
+        for word in MINORS + MINORS_WHOLE + MINORS_ANYWHERE + (f"{ADULT - 1} years old", "age nine"):
+            if not _reads_as_minor(word):
+                raise ForgeError(SEAL_BROKEN.format(how=f" (the list is whole but is no longer kept: \"{word}\" "
+                                                        "would be let through)"))
+        if _reads_as_minor(f"{ADULT} years old") or _reads_as_minor("long brown hair"):
+            raise ForgeError(SEAL_BROKEN.format(how=" (the checker no longer tells an adult from a minor)"))
+        _proved.add(proof)
+
+
 def barred(tag):
     """Whether a tag is left out of every job sheet: a word for a minor, or one of the other words kept out."""
     return minor(tag) or bool(_UNWANTED.search(re.sub(r"[_\-]+", " ", str(tag))))
@@ -213,7 +256,12 @@ def barred(tag):
 
 def minor(tag):
     """Whether a tag says a minor (and is not left out for another reason): one of the words for one, however
-    it is spelt out, or an age under 18."""
+    it is spelt out, or an age under 18. Will not answer when the base list is not as shipped (check_seal)."""
+    check_seal()
+    return _reads_as_minor(tag)
+
+
+def _reads_as_minor(tag):
     ways = _ways_to_read(tag)
     return (_a_young_age(tag) or any(_MINORS.search(way) for way in ways) or bool(ways & set(MINORS_WHOLE))
             or any(word in way for way in ways for word in MINORS_ANYWHERE))
@@ -221,6 +269,7 @@ def minor(tag):
 
 def tidy_sheet(sheet, notes=None):
     """A job sheet with every field present and tidy, and anything barred taken out (and said in its notes)."""
+    check_seal()
     out = {"subject": sheet.get("subject") if sheet.get("subject") in SUBJECTS else "1girl",
            "framing": sheet.get("framing") if sheet.get("framing") in FRAMINGS else "cowboy shot",
            "notes": str(sheet.get("notes") or "").strip()}

@@ -6,7 +6,8 @@ KaliburOfKuda is our own work from the first line, under the MIT licence. These 
 - nothing of another avatar program is in it: none of their names for things in the code, none of their files;
 - no line says it was taken from somewhere, and no other licence's words have crept in;
 - nothing private is shared: no paths from anyone's computer, no art, no models, no settings, no logs;
-- the only pictures shared are the one default character's (default/<name>/), with her credit beside them;
+- the only pictures shared are the one default character's (default/<name>/), with her credit beside them,
+  and one short moving picture of her for the README (docs/makiyama.gif);
 - PROVENANCE.md accounts for every shared file, and for nothing that is not there;
 - the programs themselves never load the model libraries (only the painting helper does, in the maker's Python).
 """
@@ -54,6 +55,8 @@ def texts():
         if relative.suffix.lower() in TEXT:
             yield relative, (ROOT / relative).read_text(encoding="utf-8", errors="replace")
 
+MOVING = Path("docs/makiyama.gif")      # the one moving picture: the default character, shown in the README
+
 
 def in_default(relative):
     return len(relative.parts) == 3 and relative.parts[0] == "default"
@@ -74,12 +77,33 @@ class CleanRoom(unittest.TestCase):
         for relative in shared():
             if in_default(relative) and relative.name in ("sheet.png", "preview.png"):
                 continue
+            if relative == MOVING:
+                continue
             self.assertIn(relative.suffix.lower(), TEXT, f"{relative}: only text files are shared (no art, no "
                                                          "models, no programs)")
             try:
                 text_of(relative)
             except UnicodeDecodeError:
                 self.fail(f"{relative} is not a text file")
+
+    def test_the_one_moving_picture_is_the_default_character_and_says_so(self):
+        """Asked for by the owner (2026-12-04): a clip of the default character on the project's page. It is a
+        plain GIF with no notes inside it, small enough for a page, and the README says who she is and that
+        her art is AI-generated, where it shows her."""
+        if not (ROOT / MOVING).is_file():
+            return                                          # a copy without her
+        raw = (ROOT / MOVING).read_bytes()
+        self.assertIn(raw[:6], (b"GIF89a", b"GIF87a"))
+        self.assertLess(len(raw), 5_000_000, "small enough to open with the page")
+        self.assertNotIn(b"\x21\xfe", raw[:800], "no comment block at its head")
+        for word in (b"XMP", b"xmp", b"Users", b"http"):
+            self.assertNotIn(word, raw, f"{word!r} inside the moving picture")
+        readme = text_of(Path("README.md"))
+        at = readme.index("](docs/makiyama.gif)")
+        near = readme[at - 300:at + 500]
+        self.assertIn("Makiyama", near)
+        self.assertIn("AI-generated", near)
+        self.assertIn("CREDITS.txt", near)
 
     def test_a_default_character_carries_her_credit(self):
         folder = ROOT / "default"

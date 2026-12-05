@@ -294,6 +294,7 @@ class FineLashes(unittest.TestCase):
         self.assertIn("Point her eyes and mouth out", str(said.exception))
 
 
+@unittest.skipUnless(support.DRAWS, support.NEEDS_DRAWING)
 class Harder(unittest.TestCase):
     """Things that went wrong on real drawings from a drawing model, each kept here so it cannot come back."""
 

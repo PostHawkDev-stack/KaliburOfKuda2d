@@ -11,7 +11,8 @@ the MIT licence (`LICENSE`).
   parts are our own, worked out in this project. `tests/test_clean_room.py` keeps their words out of the code.
 - **No code was taken from anywhere.** Not from a library, a question-and-answer site, a paste or another
   project. Where a library is used, it is called the way its own documents show, and only its public calls.
-- **No model and no model library is shared, and no art but the one default character.** `THIRD_PARTY.md`
+- **No model and no model library is shared, and no art but the one default character** (her own files, and
+  one short moving picture of her for the README, `docs/makiyama.gif`)**.** `THIRD_PARTY.md`
   lists what the programs use that is someone else's; each of those is installed or downloaded by the person
   using it. The default character (`default/<her name>/`, once the owner has put her there) is the owner's own,
   shared on purpose, with her `CREDITS.txt` beside her saying how she was made.
@@ -62,6 +63,7 @@ Read for facts, never for code:
 | `docs/DEV_NOTES.md` | Written new for KaliburOfKuda 2D (0.1.0a23), from the build logs of this and the earlier versions. |
 | `docs/FORGE.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |
 | `docs/REMOTE_CONTROL.md` | Carried over from KaliburOfKuda V5 (5.0.0a15), our own code (written for V3). |
+| `docs/makiyama.gif` | The default character moving in KaliburOfKuda 2D: recorded and made into a GIF by the owner on her own computer (2026-12-05), shared on purpose for the README (0.1.0a28). Not code. Her art is AI-generated; `default/Makiyama/CREDITS.txt` says how she was made. |
 | `docs/RIG_FORMAT.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |
 | `docs/ROADMAP.md` | Written new for KaliburOfKuda 2D (0.1.0a1). |
 | `kalibur2d/__init__.py` | Written new for KaliburOfKuda 2D (0.1.0a1). |
